@@ -27,6 +27,9 @@ Tarayıcıda açıldığında veriler IndexedDB ile cihazda saklanır.
 
 ## Not
 
+Arayüz İngilizce ve Türkçe sunulur. Dil tarayıcı ayarından seçilir, üst şeritteki TR/EN düğmesiyle (ya da adreste `?lang=en` / `?lang=tr` ile) değiştirilir. Çeviriler `i18n.js` dosyasındadır. AI'nın ürettiği metinler (parça etiketleri, tarz profili, kombin önerileri) şimdilik Türkçe yazılıyor.
+
+
 Uygulama Claude artifact çalışma ortamı için yazıldı. Orada bulut kaydı, AI etiketleme/öneri ve Mac masaüstü özellikleri (Apple arka plan kesimi, linkten ürün getirme, fiyat takibi) açılır. Bu ortamın dışında AI ve Mac özellikleri devre dışı kalır, dolap ve pano yerel olarak çalışmaya devam eder.
 
 ## Lisans

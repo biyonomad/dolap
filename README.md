@@ -27,7 +27,8 @@ Data is stored on your device in the browser (IndexedDB).
 
 ## Notes
 
-- The interface language is currently Turkish.
+- The interface is available in English and Turkish. It picks the language from your browser and you can switch with the TR/EN button in the header (or `?lang=en` / `?lang=tr` in the URL). Saved data is language independent. Translations live in `i18n.js`, so adding another language means adding one table.
+- AI-generated text (item tags, style profile, outfit suggestions) is still written in Turkish for now.
 - The app was written for the Claude artifact runtime. There, cloud storage, AI tagging and suggestions, and macOS desktop features (Apple background removal, product import from links, price tracking) are enabled. Outside that environment the AI and macOS features are disabled, while the wardrobe and the outfit board keep working locally.
 
 ## License
