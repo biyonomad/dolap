@@ -5,7 +5,7 @@ const uid8=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clone=o=>JSON.parse(JSON.stringify(o));
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:null};
-const eur=v=>v==null?'':new Intl.NumberFormat('tr-TR',{style:'currency',currency:'EUR'}).format(v);
+const eur=v=>v==null?'':new Intl.NumberFormat(window.DOLAP_LANG==='en'?'en-IE':'tr-TR',{style:'currency',currency:'EUR'}).format(v);
 const CATS=[['ust','Üst'],['alt','Alt'],['elbise','Elbise/Tulum'],['dis','Dış giyim'],['ayakkabi','Ayakkabı'],['canta','Çanta'],['aksesuar','Aksesuar']];
 const CATK=CATS.map(c=>c[0]);
 const catName=c=>(CATS.find(x=>x[0]===c)||[0,'Diğer'])[1];
@@ -75,7 +75,7 @@ async function autoCut(blob,person){const src=await blobToCanvas(blob);let mask;
 /* ---------- desktop (Mac app) ---------- */
 function run(cmd,args,timeout=60000){return new Promise((res,rej)=>{let out='',err='',done=false;const p=ST.desk.childProcess.spawn(cmd,args);const t=setTimeout(()=>{if(!done){done=true;p.kill('SIGKILL').catch(()=>{});rej(new Error('Zaman aşımı'))}},timeout);p.stdout.on('data',c=>{out+=c});p.stderr.on('data',c=>{err+=c});p.on('error',e=>{if(!done){done=true;clearTimeout(t);rej(e)}});p.on('close',code=>{if(!done){done=true;clearTimeout(t);res({code,out,err})}})})}
 async function askFull(){const d=ST.desk;if(!d||!d.childProcess)return false;try{let s=await d.permissions.state('full-access');if(s==='prompt')s=(await d.permissions.request(['full-access']))['full-access'];ST.full=s==='granted'}catch(e){ST.full=false}badges();return ST.full}
-async function notify(body){const d=ST.desk;if(!d||!d.notification)return;try{let s=await d.permissions.state('notifications');if(s!=='granted')return;await d.notification.show({body:body.slice(0,300)})}catch(e){}}
+async function notify(body){const d=ST.desk;if(!d||!d.notification)return;try{let s=await d.permissions.state('notifications');if(s!=='granted')return;await d.notification.show({body:(window.DOLAP_T?window.DOLAP_T(body):body).slice(0,300)})}catch(e){}}
 let homeDir=null;async function home(){if(!homeDir)homeDir=await ST.desk.os.homedir();return homeDir}
 async function workDir(){const dir=(await home())+'/Library/Application Support/Dolap';await ST.desk.fs.mkdir(dir,{recursive:true}).catch(()=>{});return dir}
 const LIFT_SWIFT=`import Foundation
