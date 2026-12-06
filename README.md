@@ -1,6 +1,6 @@
 # Dolap
 
-Kişisel dijital dolap ve kombin uygulaması. Tek dosyalık (`index.html`) bir web uygulaması, derleme veya kurulum gerektirmez.
+Kişisel dijital dolap ve kombin uygulaması. Statik bir web uygulaması (`index.html`, `styles.css`, `app.js`), derleme veya kurulum gerektirmez.
 
 ## Özellikler
 
