@@ -1,32 +1,35 @@
 # Dolap
 
-Kişisel dijital dolap ve kombin uygulaması. Statik bir web uygulaması (`index.html`, `styles.css`, `app.js`), derleme veya kurulum gerektirmez.
+English | [Türkçe](README.tr.md)
 
-![Dolap ekran görüntüsü](docs/screenshot.png)
+A personal digital wardrobe and outfit planner. A static web app (`index.html`, `styles.css`, `app.js`) with no build step and no dependencies to install.
 
-## Özellikler
+![Dolap screenshot](docs/screenshot.png)
 
-- **Dolabım:** Fotoğraftan parça ekleme, otomatik arka plan temizleme, elle düzeltme fırçası, toplu ekleme
-- **Kumaş:** Etiket fotoğrafından lif oranı ve bakım talimatı okuma
-- **Kombin panosu:** Sürükle, büyüt, döndür, kendi boydan fotoğrafın üstünde dene
-- **Kombinlerim:** Kayıtlı kombinler ve giyim geçmişi
-- **Stilist:** Duruma ve havaya göre dolabından kombin önerisi
-- **Tarz analizi:** İstatistikler ve AI tarz profili
-- **Alışveriş:** İstek listesi, fiyat takibi, indirim radarı
+## Features
 
-## Çalıştırma
+- **Wardrobe:** add pieces from photos, automatic background removal, manual touch-up brush, bulk import
+- **Fabric:** read fiber composition and care instructions from a label photo
+- **Outfit board:** drag, scale and rotate pieces, try them on over your own full-length photo
+- **Saved outfits:** keep outfits and a wear history
+- **Stylist:** outfit suggestions from your own wardrobe based on occasion and weather
+- **Style analysis:** statistics and an AI style profile
+- **Shopping:** wishlist, price tracking, sale radar
+
+## Run locally
 
 ```bash
 python3 -m http.server 8080
-# tarayıcıda http://localhost:8080
+# open http://localhost:8080
 ```
 
-Tarayıcıda açıldığında veriler IndexedDB ile cihazda saklanır.
+Data is stored on your device in the browser (IndexedDB).
 
-## Not
+## Notes
 
-Uygulama Claude artifact çalışma ortamı için yazıldı. Orada bulut kaydı, AI etiketleme/öneri ve Mac masaüstü özellikleri (Apple arka plan kesimi, linkten ürün getirme, fiyat takibi) açılır. Bu ortamın dışında AI ve Mac özellikleri devre dışı kalır, dolap ve pano yerel olarak çalışmaya devam eder.
+- The interface language is currently Turkish.
+- The app was written for the Claude artifact runtime. There, cloud storage, AI tagging and suggestions, and macOS desktop features (Apple background removal, product import from links, price tracking) are enabled. Outside that environment the AI and macOS features are disabled, while the wardrobe and the outfit board keep working locally.
 
-## Lisans
+## License
 
-MIT, ayrıntı için `LICENSE` dosyasına bak.
+MIT, see `LICENSE`.
