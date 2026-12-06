@@ -1,0 +1,26 @@
+# Dolap
+
+Kişisel dijital dolap ve kombin uygulaması. Tek dosyalık (`index.html`) bir web uygulaması, derleme veya kurulum gerektirmez.
+
+## Özellikler
+
+- **Dolabım:** Fotoğraftan parça ekleme, otomatik arka plan temizleme, elle düzeltme fırçası, toplu ekleme
+- **Kumaş:** Etiket fotoğrafından lif oranı ve bakım talimatı okuma
+- **Kombin panosu:** Sürükle, büyüt, döndür, kendi boydan fotoğrafın üstünde dene
+- **Kombinlerim:** Kayıtlı kombinler ve giyim geçmişi
+- **Stilist:** Duruma ve havaya göre dolabından kombin önerisi
+- **Tarz analizi:** İstatistikler ve AI tarz profili
+- **Alışveriş:** İstek listesi, fiyat takibi, indirim radarı
+
+## Çalıştırma
+
+```bash
+python3 -m http.server 8080
+# tarayıcıda http://localhost:8080
+```
+
+Tarayıcıda açıldığında veriler IndexedDB ile cihazda saklanır.
+
+## Not
+
+Uygulama Claude artifact çalışma ortamı için yazıldı. Orada bulut kaydı, AI etiketleme/öneri ve Mac masaüstü özellikleri (Apple arka plan kesimi, linkten ürün getirme, fiyat takibi) açılır. Bu ortamın dışında AI ve Mac özellikleri devre dışı kalır, dolap ve pano yerel olarak çalışmaya devam eder.
